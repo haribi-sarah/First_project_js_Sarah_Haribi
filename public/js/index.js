@@ -11,11 +11,11 @@ class Person {
 let user1
 let loop = true;
 while (loop) {
-  let choice = prompt(" What service do u want to do ");
+  let choice = prompt(" What service do u want to do  1: sign up | 2 : Log in | 3 : Exit");
   console.log("the user chose " + choice);
   if (!choice) {
     alert("Invalid inputs");
-  } else if (choice.toLowerCase() == "sign up") {
+  } else if (choice.toLowerCase() == 1) {
     let name;
     let agee;
     let email;
@@ -99,7 +99,7 @@ while (loop) {
 
     user1 =  new Person(name , agee , email , password);
 
-  } else if (choice.toLowerCase() == "log in") {
+  } else if (choice.toLowerCase() == 2) {
     while (true) {
         let log_name = prompt("write your email to log in")
     if (log_name != user1.email) {
@@ -116,6 +116,7 @@ while (loop) {
                 if (menu == 1) {
                     alert ("-------------log out-------------")
                     break
+                    
                 } else if (menu == 2){
                     alert ("-------------withdraw money-------------")
                     let withdrawing = prompt("How much do you want to withdraw from your account ")
@@ -136,6 +137,7 @@ while (loop) {
                     }
                 } else if (menu == 4){
                     alert ("-------------take a loan-------------")
+                    
                 } else if (menu == 5){
                     alert ("-------------invest-------------")
                 } else if (menu == 6){
@@ -146,11 +148,11 @@ while (loop) {
                 } else{
                     alert("Invalid inputs")
                 }
-            }
+            }break
         }
     }
     }
-  } else if (choice.toLowerCase() == "exit") {
+  } else if (choice.toLowerCase() == 3) {
     break;
   } else {
     alert("Invalid inputs");
