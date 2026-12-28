@@ -138,7 +138,13 @@ while (loop) {
                 } else if (menu == 4){
                     alert ("-------------take a loan-------------")
                     let loan = prompt("how much money you want to take from us")
-                    
+                    let up = loan * 0.2
+                    if (loan > up ) {
+                        alert("You can't take a loan of more than 20% of what you already have")
+                    }else{
+                        numero = numero + loan
+                        alert("you took a loan of " + loan +" and now you have " + numero + "on your account")
+                    }
                 } else if (menu == 5){
                     alert ("-------------invest-------------")
                 } else if (menu == 6){
