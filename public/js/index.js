@@ -8,7 +8,7 @@ class Person {
     this.password = password;
   }
 }
-
+let user1
 let loop = true;
 while (loop) {
   let choice = prompt(" What service do u want to do ");
@@ -97,7 +97,7 @@ while (loop) {
       }
     }
 
-    let user1 =  new Person(name , agee , email , password);
+    user1 =  new Person(name , agee , email , password);
 
   } else if (choice.toLowerCase() == "log in") {
     while (true) {
@@ -156,3 +156,4 @@ while (loop) {
     alert("Invalid inputs");
   }
 }
+
