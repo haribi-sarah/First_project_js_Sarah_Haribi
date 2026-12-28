@@ -8,11 +8,6 @@ class Person {
     this.password = password;
   }
 }
-class Bankk {
-  constructor() {
-    this.people = [];
-  }
-}
 
 let loop = true;
 while (loop) {
@@ -21,14 +16,14 @@ while (loop) {
   if (!choice) {
     alert("Invalid inputs");
   } else if (choice.toLowerCase() == "sign up") {
-    let name
-    let agee
-    let email
+    let name;
+    let agee;
+    let email;
     while (true) {
-       name = prompt("write your name please");
+      name = prompt("write your name please");
       if (!name || name.trim() == "") {
         alert("You need to write something");
-      } else if (name.trim().replaceAll(" ", " ").length < 5) {
+      } else if (name.replaceAll(" ", " ").length < 5) {
         alert("The name must  be  more  than " + 5 + " charachters");
       } else if (name != name.trim()) {
         alert("No leading or trailing spaces allowed ");
@@ -40,12 +35,12 @@ while (loop) {
       }
     }
     while (true) {
-      agee = (prompt("write ur age please"));
-      if ( agee.trim() == "") {
+      agee = prompt("write ur age please");
+      if (agee.trim() == "") {
         alert("You need to write something");
       } else if (isNaN(agee)) {
         alert("you need to write a number");
-      } else if (agee.trim().replaceAll(" ", " ").length > 2) {
+      } else if (agee.replaceAll(" ", " ").length > 2) {
         alert("The age must  be  less than " + 2 + " charachters");
       } else if (agee != agee.trim()) {
         alert("No leading or trailing spaces allowed ");
@@ -55,18 +50,40 @@ while (loop) {
       }
     }
     while (true) {
-      email = (prompt("write ur age please"));
-      if ( email.trim() == "") {
+      email = prompt("write ur email please");
+      if (email.trim() == "") {
         alert("You need to write something");
-      }else if (email.trim().replaceAll(" ", " ").length > 2) {
-        alert("The age must  be  less than " + 2 + " charachters");
-      }else if (email != email.trim()) {
+      } else if (email.split("@").length !== 2) {
+        alert("email must contain only one @");
+      } else if (email.length < 10) {
+        alert("The email must  at least  10 charachters");
+      } else if (email != email.trim()) {
         alert("No leading or trailing spaces allowed ");
-      }else {
-        alert("You are " + email + " years old");
+      } else if (email.includes(" ")) {
+        alert("No spaces allowed in the middle");
+      } else {
+        email = email.toLowerCase();
+        alert("email valid");
         break;
       }
     }
+    while (true) {
+        let password = prompt("write ur password plz")
+      if (password.trim() === "") {
+        alert(" the password is required");
+      } else if (password !== password.trim()) {
+        alert("the password must not start or end with spaces");
+      } else if (password.includes(" ")) {
+        alert("password must not contain spaces");
+      } else if (password.length < 8) {
+        alert("password must contain at least 8 characters");
+      } else if (!/[@#-+*/]/.test(password)) {
+        alert("password must contain at least one special character");
+      } else {
+        alert("valid password");
+      }
+    }
+    
   } else if (choice.toLowerCase() == "log in") {
   } else if (choice.toLowerCase() == "change password") {
   } else if (choice.toLowerCase() == "exit") {
