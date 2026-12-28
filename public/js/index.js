@@ -68,7 +68,7 @@ while (loop) {
       }
     }
     while (true) {
-        let password = prompt("write ur password plz")
+      let password = prompt("write ur password plz");
       if (password.trim() === "") {
         alert(" the password is required");
       } else if (password !== password.trim()) {
@@ -81,9 +81,18 @@ while (loop) {
         alert("password must contain at least one special character");
       } else {
         alert("valid password");
+        break;
       }
     }
-    
+    while (true) {
+      let confirmed_password = prompt("Confirm your passsword please ");
+      if (confirmed_password !== password) {
+        alert("passwords doesnt match");
+      } else {
+        alert("password is confirmed");
+        break
+      }
+    }
   } else if (choice.toLowerCase() == "log in") {
   } else if (choice.toLowerCase() == "change password") {
   } else if (choice.toLowerCase() == "exit") {
