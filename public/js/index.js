@@ -137,6 +137,7 @@ while (loop) {
                     }
                 } else if (menu == 4){
                     alert ("-------------take a loan-------------")
+                    let loan = prompt("how much money you want to take from us")
                     
                 } else if (menu == 5){
                     alert ("-------------invest-------------")
