@@ -144,6 +144,7 @@ while (loop) {
                     }else{
                         numero = numero + loan
                         alert("you took a loan of " + loan +" and now you have " + numero + "on your account")
+                        numero = numero - numero*0.1
                     }
                 } else if (menu == 5){
                     alert ("-------------invest-------------")
